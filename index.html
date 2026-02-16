@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ECOFIT — Calculadora Inteligente</title>
+
+    <style>
+        body{
+          font-family: Arial, sans-serif;
+          background:#0f172a;
+          color:white;
+          padding:20px;
+        }
+
+        .pantalla{ display:none; }
+        .activa{ display:block; }
+
+        .card{
+          background:#020617;
+          padding:18px;
+          border-radius:12px;
+          margin-bottom:16px;
+        }
+
+        input, select{
+          display:block;
+          width:260px;
+          margin-top:8px;
+          padding:10px;
+          border-radius:6px;
+          border:none;
+        }
+
+        label{
+          margin-top:12px;
+          display:block;
+          font-size:14px;
+          opacity:0.8;
+        }
+
+        button{
+          margin-top:14px;
+          padding:12px 18px;
+          border:none;
+          border-radius:8px;
+          background:#22c55e;
+          color:#052e12;
+          font-weight:bold;
+          cursor:pointer;
+        }
+
+        .resultado{
+          display:flex;
+          flex-wrap:wrap;
+          gap:20px;
+        }
+
+        .col{
+          flex:1;
+          min-width:250px;
+          background:#020617;
+          padding:16px;
+          border-radius:12px;
+        }
+
+        .encuesta{
+          margin-top:16px;
+        }
+        .encuesta button{
+          background:#3b82f6;
+          margin-right:8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🟢 PANTALLA 1 -->
+<div id="p1" class="pantalla activa">
+    <div class="card">
+        <h3>Bienvenido a ECOFIT</h3>
+        <p>Calculadora inteligente para decidir con números reales</p>
+        <label>Nombre</label>
+        <input id="nombre" placeholder="Tu nombre">
+        <label>Apellido</label>
+        <input id="apellido" placeholder="Tu apellido">
+        <button onclick="validarPaso1()">Continuar</button>
+    </div>
+</div>
+
+<!-- 🟢 PANTALLA 2: TIPO DE USO -->
+<div id="p2" class="pantalla">
+    <div class="card">
+        <h3>Uso del vehículo</h3>
+        <label>Tipo de uso <small>(Particular o transporte público)</small></label>
+        <select id="uso">
+            <option value="">Selecciona</option>
+            <option>Particular</option>
+            <option>Servicio público</option>
+        </select>
+
+        <label>Categoría / Licencia <small>(A=liviano, B=medio, C=pesado)</small></label>
+        <select id="categoria">
+            <option value="">Selecciona</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+
+        <label>Tamaño del vehículo <small>(Liviano, Medio, Pesado)</small></label>
+        <select id="tamano">
+            <option value="">Selecciona</option>
+            <option>Liviano</option>
+            <option>Medio</option>
+            <option>Pesado</option>
+        </select>
+
+        <label>Kilómetros por mes <small>(Cuántos km recorres al mes)</small></label>
+        <input id="kmMes" placeholder="Ej: 2500">
+
+        <button onclick="validarPaso2()">Continuar</button>
+    </div>
+</div>
+
+<!-- 🟢 PANTALLA 3: VEHÍCULO ELÉCTRICO -->
+<div id="p3" class="pantalla">
+    <div class="card">
+        <h3>Vehículo eléctrico</h3>
+
+        <label>Precio del vehículo <small>(Tipo de moneda)</small></label>
+        <input id="precioEV" type="number" placeholder="Ej: 30000">
+        <select id="monedaEV">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <label>Autonomía por carga <small>(Cuántos km recorre con carga completa)</small></label>
+        <input id="autonomiaEV" placeholder="Ej: 400">
+
+        <label>Costo de una carga <small>(Tipo de moneda)</small></label>
+        <input id="costoCarga" type="number" placeholder="Ej: 5">
+        <select id="monedaCarga">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <label>Mantenimiento mensual <small>(Tipo de moneda)</small></label>
+        <input id="mantenimientoEV" type="number" placeholder="Ej: 20">
+        <select id="monedaMantEV">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <button onclick="validarPaso3()">Continuar</button>
+    </div>
+</div>
+
+<!-- 🟢 PANTALLA 4: VEHÍCULO COMBUSTIBLE -->
+<div id="p4" class="pantalla">
+    <div class="card">
+        <h3>Vehículo a combustible</h3>
+
+        <label>Tipo de combustible <small>(Gasolina o Diésel)</small></label>
+        <select id="tipoCombustible">
+            <option value="">Selecciona</option>
+            <option>Gasolina</option>
+            <option>Diésel</option>
+        </select>
+
+        <label>Precio del vehículo <small>(Tipo de moneda)</small></label>
+        <input id="precioGas" type="number" placeholder="Ej: 25000">
+        <select id="monedaGas">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <label>Autonomía por tanque <small>(Cuántos km recorre con tanque lleno)</small></label>
+        <input id="autonomiaGas" placeholder="Ej: 500">
+
+        <label>Costo por tanque <small>(Tipo de moneda)</small></label>
+        <input id="costoTanque" type="number" placeholder="Ej: 50">
+        <select id="monedaTanque">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <label>Mantenimiento mensual <small>(Tipo de moneda)</small></label>
+        <input id="mantenimientoGas" type="number" placeholder="Ej: 50">
+        <select id="monedaMantGas">
+            <option>USD</option>
+            <option>Bs</option>
+        </select>
+
+        <button onclick="validarPaso4()">Calcular resultados</button>
+    </div>
+</div>
+
+<!-- 🟢 PANTALLA 5: RESULTADO FINAL -->
+<div id="p5" class="pantalla">
+    <h3>Comparación financiera y análisis</h3>
+
+    <div class="resultado">
+        <div class="col">
+            <h4>⚡ Eléctrico</h4>
+            <div id="resEV"></div>
+            <h5>Beneficios:</h5>
+            <div id="benefEV"></div>
+            <h5>Desventajas:</h5>
+            <div id="desEV"></div>
+        </div>
+
+        <div class="col">
+            <h4>⛽ Combustible</h4>
+            <div id="resGas"></div>
+            <h5>Beneficios:</h5>
+            <div id="benefGas"></div>
+            <h5>Desventajas:</h5>
+            <div id="desGas"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h4>Tiempo aproximado para recuperar la inversión</h4>
+        <div id="resTiempo"></div>
+    </div>
+
+    <div class="card encuesta">
+        <h4>¿Te sirvió esta calculadora?</h4>
+        <button onclick="alert('Gracias por tu respuesta 👍')">Sí</button>
+        <button onclick="alert('Gracias por tu respuesta 👎')">No</button>
+        <button onclick="alert('Gracias por tu respuesta 🤔')">Masomenos</button>
+        <button onclick="alert('Gracias por tu respuesta ❓')">Sigo con dudas</button>
+    </div>
+
+    <button onclick="location.reload()">Nuevo cálculo</button>
+</div>
+
+<script>
+    function next(id){
+      document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+    }
+
+    // VALIDACIONES
+    function validarPaso1(){
+      const n = document.getElementById("nombre").value.trim();
+      const a = document.getElementById("apellido").value.trim();
+      if(!n || !a){ alert("Completa nombre y apellido"); return;}
+      next('p2');
+    }
+
+    function validarPaso2(){
+      const uso = document.getElementById("uso").value;
+      const cat = document.getElementById("categoria").value;
+      const tam = document.getElementById("tamano").value;
+      const km = document.getElementById("kmMes").value;
+      if(!uso || !cat || !tam || !km){ alert("Completa todos los campos"); return;}
+      next('p3');
+    }
+
+    function validarPaso3(){
+      const precioEV = document.getElementById("precioEV").value;
+      const autonomiaEV = document.getElementById("autonomiaEV").value;
+      const costoCarga = document.getElementById("costoCarga").value;
+      const mantEV = document.getElementById("mantenimientoEV").value;
+      if(!precioEV || !autonomiaEV || !costoCarga || !mantEV){ alert("Completa todos los campos"); return;}
+      next('p4');
+    }
+
+    function validarPaso4(){
+      const tipoComb = document.getElementById("tipoCombustible").value;
+      const precioGas = document.getElementById("precioGas").value;
+      const autonomiaGas = document.getElementById("autonomiaGas").value;
+      const costoTanque = document.getElementById("costoTanque").value;
+      const mantGas = document.getElementById("mantenimientoGas").value;
+      if(!tipoComb || !precioGas || !autonomiaGas || !costoTanque || !mantGas){ alert("Completa todos los campos"); return;}
+      calcular();
+    }
+
+    function calcular(){
+      const kmMes = parseFloat(document.getElementById("kmMes").value);
+
+      const precioEV = parseFloat(document.getElementById("precioEV").value);
+      const autonomiaEV = parseFloat(document.getElementById("autonomiaEV").value);
+      const costoCarga = parseFloat(document.getElementById("costoCarga").value);
+      const mantenimientoEV = parseFloat(document.getElementById("mantenimientoEV").value);
+      const monedaEV = document.getElementById("monedaEV").value;
+
+      const precioGas = parseFloat(document.getElementById("precioGas").value);
+      const autonomiaGas = parseFloat(document.getElementById("autonomiaGas").value);
+      const costoTanque = parseFloat(document.getElementById("costoTanque").value);
+      const mantenimientoGas = parseFloat(document.getElementById("mantenimientoGas").value);
+      const monedaGas = document.getElementById("monedaGas").value;
+
+      // Cálculos
+      const gastoEV = (kmMes / autonomiaEV) * costoCarga + mantenimientoEV;
+      const gastoGas = (kmMes / autonomiaGas) * costoTanque + mantenimientoGas;
+
+      const ahorro = gastoGas - gastoEV;
+      const diffPrecio = precioEV - precioGas;
+
+      const meses = ahorro > 0 ? diffPrecio / ahorro : 0;
+      const años = meses / 12;
+
+      // Resultados
+      resEV.innerHTML = `Gasto mensual: ${gastoEV.toFixed(2)} ${monedaEV}`;
+      resGas.innerHTML = `Gasto mensual: ${gastoGas.toFixed(2)} ${monedaGas}`;
+
+      benefEV.innerHTML = `- Menor costo de energía a largo plazo<br>- Menos mantenimiento mecánico<br>- Cero emisiones durante el uso`;
+      desEV.innerHTML = `- Precio inicial más alto<br>- Dependencia de estaciones de carga<br>- Autonomía limitada según modelo`;
+
+      benefGas.innerHTML = `- Mayor disponibilidad de estaciones<br>- Vehículos más baratos inicialmente<br>- Mayor autonomía por tanque`;
+      desGas.innerHTML = `- Costo de combustible más alto a largo plazo<br>- Mayor mantenimiento<br>- Emisiones contaminantes`;
+
+      resTiempo.innerHTML = `Ahorro mensual estimado: ${ahorro.toFixed(2)} ${monedaEV}<br>
+    Diferencia de inversión: ${diffPrecio.toFixed(2)} ${monedaEV}<br>
+    Tiempo aproximado para recuperar inversión:<br>${meses.toFixed(1)} meses (${años.toFixed(1)} años)`;
+
+      next('p5');
+    }
+</script>
+
+</body>
+</html>
